@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "data-analysis",
+  "name": "データ分析",
+  "description": "CSV・Excelの集計・グラフ作成",
+  "category": "データ分析",
+  "icon": "chart-column",
+  "enabled": true,
+  "mode": "agent",
+  "inputs": [
+    {"key":"dataFile","label":"分析対象ファイル","type":"file","accept":[".csv",".xlsx"],"required":true},
+    {"key":"instruction","label":"分析したい内容","type":"textarea","required":true},
+    {"key":"format","label":"出力形式","type":"select","options":["Excel","PDF","PNG","指定なし"]}
+  ],
+  "promptTemplate": "{{dataFile}}を次の内容で分析してください。\n{{instruction}}\n希望する出力: {{format}}",
+  "outputs": []
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "report-creation",
+  "name": "報告書作成",
+  "description": "資料からWord・PDFの報告書作成",
+  "category": "報告書",
+  "icon": "file-text",
+  "enabled": true,
+  "mode": "agent",
+  "inputs": [
+    {"key":"source","label":"報告書の資料","type":"file","accept":[".txt",".md",".pdf",".docx"]},
+    {"key":"instruction","label":"作成したい内容","type":"textarea","required":true},
+    {"key":"title","label":"タイトル","type":"text"},
+    {"key":"audience","label":"対象読者","type":"text"},
+    {"key":"tone","label":"文体","type":"text"},
+    {"key":"format","label":"出力形式","type":"select","options":["Word","PDF","指定なし"]}
+  ],
+  "promptTemplate": "次の資料をもとに報告書を作成してください。資料: {{source}}\n作成指示: {{instruction}}\nタイトル: {{title}}\n対象読者: {{audience}}\n文体: {{tone}}\n出力形式: {{format}}",
+  "outputs": []
+}
